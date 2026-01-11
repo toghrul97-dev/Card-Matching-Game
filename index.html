@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Matching Game</title>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    font-family: "Poppins", sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    }
+body{
+    background-color: #2a5674;
+    transition: 0.5s;
+    }
+h1{
+    text-align: center;
+    position: relative;
+    top: 30px;
+    color: #ff9e2f;
+    font-size: 3.3em;
+    }
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(8, 11rem);
+    grid-template-rows: repeat(3, 14rem);
+    row-gap: 30px;
+    column-gap: 20px;
+    width: 700px;
+    place-content: center;
+    position: absolute;
+    top: 15.5%;
+    left: 50%;
+    transform: translate(-50%);
+    }
+.card{
+    background: linear-gradient(to left, #3168df, #d37d1b);
+    cursor: pointer;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 5px 5px 10px;
+    transition: 0.1s;
+    }
+.card:hover{
+    scale: 1.02 !important;
+    box-shadow: 8px 8px 15px !important;
+    }
+#blue-score{
+    position: absolute;
+    left: 247px;
+    top: 10px;
+    font-size: 5em;
+    color: #568cff;
+    font-weight: 600;
+}
+#orange-score{
+    position: absolute;
+    right: 252px;
+    top: 10px;
+    font-size: 5em;
+    color: #da903b;
+    font-weight: 600;
+}
+#colon{
+    font-size: 14em;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #b4b4b4;
+    top: 400px;
+    opacity: 0;
+    font-weight: 700;
+}
+#playAgain{
+    position: absolute;
+    display: none;
+    width: 280px;
+    height: 100px;
+    border: none;
+    border-radius: 30px;
+    right: 100px;
+    bottom: 70px;
+    background-color: #da903b;
+    box-shadow: 5px 5px 10px black;
+    cursor: pointer;
+    font-size: 2em;
+    color: #20428dff;
+    font-weight: 600;
+    transition: 0.1s;
+}
+#hub{
+    position: absolute;
+    width: 175px;
+    height: 70px;
+    border: none;
+    border-radius: 15px;
+    text-decoration: none;
+    left: 30px;
+    top: 35px;
+    background: linear-gradient(to left, #3168df, #d37d1b);
+    box-shadow: 5px 5px 10px black;
+    cursor: pointer;
+    font-size: 1.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-weight: 700;
+    transition: 0.1s;
+}
+#hub:hover{
+    scale: 1.05;
+    background: linear-gradient(to left, #5b86e4, #d6974e);
+    box-shadow: 10px 10px 10px;
+}
+#playAgain:hover{
+    scale: 1.05;
+}
+.fadeOut{
+    animation: fadeout 1s ease;
+}
+@keyframes fadeout{
+    0%{opacity: 1;}
+    100%{opacity: 0;}
+}
+.slideUp{
+    animation: slideup 1s ease;
+}
+@keyframes slideup{
+    0%{top: 3000px;
+    opacity: 0;}
+    100%{top: 400px;
+    opacity: 1;}
+}
+#overtime{
+    visibility: hidden;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 280px;
+    height: 100px;
+    border: none;
+    border-radius: 30px;
+    right: 100px;
+    bottom: 70px;
+    background-color: #b4b4b4;
+    box-shadow: 5px 5px 10px black;
+    cursor: pointer;
+    font-size: 2em;
+    color: #2e2e2eff;
+    font-weight: 600;
+    transition: 0.05s;
+    text-decoration: none;
+}
+#overtime:hover{
+    scale: 1.05;
+}</style>
+</head>
+<body>
+    <h1>Match all the cards</h1>
+    <p id="blue-score"></p>
+    <p id="orange-score"></p>
+    <p id="colon"></p>
+    <div class="card-container">
+        <div class="card card1"></div>
+        <div class="card card2"></div>
+        <div class="card card3"></div>
+        <div class="card card4"></div>
+        <div class="card card5"></div>
+        <div class="card card6"></div>
+        <div class="card card7"></div>
+        <div class="card card8"></div>
+        <div class="card card9"></div>
+        <div class="card card10"></div>
+        <div class="card card11"></div>
+        <div class="card card12"></div>
+        <div class="card card_1"></div>
+        <div class="card card_2"></div>
+        <div class="card card_3"></div>
+        <div class="card card_4"></div>
+        <div class="card card_5"></div>
+        <div class="card card_6"></div>
+        <div class="card card_7"></div>
+        <div class="card card_8"></div>
+        <div class="card card_9"></div>
+        <div class="card card_10"></div>
+        <div class="card card_11"></div>
+        <div class="card card_12"></div>
+    </div>
+    <button id="playAgain" onclick="location.reload()">Play Again</button>
+    <a id="overtime" href="index2.html">Overtime →</a>
+    <script>
+        const container = document.querySelector('.card-container');
+const cards = Array.from(container.querySelectorAll('.card'));
+const card1 = document.querySelectorAll(".card.card1");
+const card2 = document.querySelectorAll(".card.card2");
+const card3 = document.querySelectorAll(".card.card3");
+const card4 = document.querySelectorAll(".card.card4");
+const card5 = document.querySelectorAll(".card.card5");
+const card6 = document.querySelectorAll(".card.card6");
+const card7 = document.querySelectorAll(".card.card7");
+const card8 = document.querySelectorAll(".card.card8");
+const card9 = document.querySelectorAll(".card.card9");
+const card10 = document.querySelectorAll(".card.card10");
+const card11 = document.querySelectorAll(".card.card11");
+const card12 = document.querySelectorAll(".card.card12");
+const card_1 = document.querySelectorAll(".card.card_1");
+const card_2 = document.querySelectorAll(".card.card_2");
+const card_3 = document.querySelectorAll(".card.card_3");
+const card_4 = document.querySelectorAll(".card.card_4");
+const card_5 = document.querySelectorAll(".card.card_5");
+const card_6 = document.querySelectorAll(".card.card_6");
+const card_7 = document.querySelectorAll(".card.card_7");
+const card_8 = document.querySelectorAll(".card.card_8");
+const card_9 = document.querySelectorAll(".card.card_9");
+const card_10 = document.querySelectorAll(".card.card_10");
+const card_11 = document.querySelectorAll(".card.card_11");
+const card_12 = document.querySelectorAll(".card.card_12");
+const body = document.querySelector("body");
+const info = document.querySelector("h1");
+const blueScoreBoard = document.getElementById("blue-score");
+const orangeScoreBoard = document.getElementById("orange-score");
+const colon = document.getElementById("colon");
+const button = document.getElementById("playAgain");
+const overtime = document.getElementById("overtime");
+
+let matchedpairs = 0;
+let lockBoard = false;
+
+let blueScore = 0;
+let orangeScore = 0;
+
+blueScoreBoard.innerText = "0";
+orangeScoreBoard.innerText = "0";
+
+for (let i = cards.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [cards[i], cards[j]] = [cards[j], cards[i]];
+}
+cards.forEach(card => container.appendChild(card));
+
+function checkWin(){
+  if (matchedpairs === 12) {
+    container.classList.add("fadeOut");
+    setTimeout(function(){
+      container.style.opacity = "0";
+    }, 1000);
+    orangeScoreBoard.classList.add("fadeOut");
+    setTimeout(function(){
+      orangeScoreBoard.style.opacity = "0";
+    }, 1000);
+    blueScoreBoard.classList.add("fadeOut");
+    setTimeout(function(){
+      blueScoreBoard.style.opacity = "0";
+    }, 1000);
+    info.style.top = "160px"
+    info.style.fontSize = "9em"
+    button.style.display = "block";
+    colon.classList.add("slideUp");
+    setTimeout(function(){
+      colon.style.opacity = "1";
+    }, 1000);
+    if(blueScore > orangeScore){
+      colon.innerHTML = `<span style="color: #568cff;">${blueScore}</span> : <span style="color: #da903b">${orangeScore}</span>`;
+      body.style.backgroundColor = "#2a5674"
+      info.style.color = "#568cff";
+      info.innerText = "Blue wins!"
+      button.style.backgroundColor = "#da903b"
+      button.style.color = "#20428dff"
+    }
+    else if(orangeScore > blueScore){
+      body.style.backgroundColor = "#916029ff"
+      info.style.color = "#ffbe75ff";
+      colon.innerHTML = `<span style="color: #20428dff;">${blueScore}</span> : <span style="color: #ffbe75ff">${orangeScore}</span>`;
+      info.innerText = "Orange wins!"
+      button.style.backgroundColor = "#20428dff"
+      button.style.color = "#da903b"
+    }
+    else if(orangeScore == blueScore){
+      colon.innerHTML = `<span style="color: #568cff;">${blueScore}</span> : <span style="color: #da903b">${orangeScore}</span>`;
+      body.style.backgroundColor = "#2e2e2eff"
+      info.style.color = "#b4b4b4";
+      info.innerText = "Tie!"
+      button.style.display = "none";
+      overtime.style.visibility = "visible";
+    }
+  }
+}
+
+let flippedCards = [];
+cards.forEach(card => {
+  card.onclick = function flip() {
+    if (lockBoard) return;
+    if (flippedCards.includes(card)) return;
+    card.style.scale = '1.07';
+    if (card.classList.contains('card1') || card.classList.contains('card_1')) {
+    card.style.background = '#4e74acff';
+    card.textContent = "🫐"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }  
+    else if (card.classList.contains('card2') || card.classList.contains('card_2')) {
+    card.style.background = '#ba4169';
+    card.textContent = "🍉"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card3') || card.classList.contains('card_3')) {
+    card.style.background = '#b5ad53';
+    card.textContent = "🍌"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card4') || card.classList.contains('card_4')) {
+    card.style.background = '#b83b3b';
+    card.textContent = "🍓"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card5') || card.classList.contains('card_5')) {
+    card.style.background = '#974fb0';
+    card.textContent = "🍇"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card6') || card.classList.contains('card_6')) {
+    card.style.background = '#bf7f36ff';
+    card.textContent = "🥭"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card7') || card.classList.contains('card_7')) {
+    card.style.background = '#479e41';
+    card.textContent = "🍏"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card8') || card.classList.contains('card_8')) {
+    card.style.background = '#b02c2c';
+    card.textContent = "🍒"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card9') || card.classList.contains('card_9')) {
+    card.style.background = '#c25b3cff';
+    card.textContent = "🍑"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card10') || card.classList.contains('card_10')) {
+    card.style.background = '#9c5c43';
+    card.textContent = "🥑"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card11') || card.classList.contains('card_11')) {
+    card.style.background = '#678534ff';
+    card.textContent = "🍐"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    else if (card.classList.contains('card12') || card.classList.contains('card_12')) {
+    card.style.background = '#d19f42ff';
+    card.textContent = "🍊"
+    card.style.textAlign = "center";
+    card.style.alignContent = "center";
+    card.style.fontSize = "5em";
+    }
+    flippedCards.push(card);
+    if (flippedCards.length === 2){
+      lockBoard = true;
+      if((flippedCards[0].classList.contains('card1') && flippedCards[1].classList.contains('card_1')) ||
+      (flippedCards[0].classList.contains('card_1') && flippedCards[1].classList.contains('card1'))){
+        flippedCards = [];
+        card1.forEach(card => card.style.pointerEvents = 'none');
+        card_1.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card2') && flippedCards[1].classList.contains('card_2')) ||
+      (flippedCards[0].classList.contains('card_2') && flippedCards[1].classList.contains('card2'))){
+        flippedCards = [];
+        card2.forEach(card => card.style.pointerEvents = 'none');
+        card_2.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card3') && flippedCards[1].classList.contains('card_3')) ||
+      (flippedCards[0].classList.contains('card_3') && flippedCards[1].classList.contains('card3'))){
+        flippedCards = [];
+        card3.forEach(card => card.style.pointerEvents = 'none');
+        card_3.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card4') && flippedCards[1].classList.contains('card_4')) ||
+      (flippedCards[0].classList.contains('card_4') && flippedCards[1].classList.contains('card4'))){
+        flippedCards = [];
+        card4.forEach(card => card.style.pointerEvents = 'none');
+        card_4.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card5') && flippedCards[1].classList.contains('card_5')) ||
+      (flippedCards[0].classList.contains('card_5') && flippedCards[1].classList.contains('card5'))){
+        flippedCards = [];
+        card5.forEach(card => card.style.pointerEvents = 'none');
+        card_5.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card6') && flippedCards[1].classList.contains('card_6')) ||
+      (flippedCards[0].classList.contains('card_6') && flippedCards[1].classList.contains('card6'))){
+        flippedCards = [];
+        card6.forEach(card => card.style.pointerEvents = 'none');
+        card_6.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card7') && flippedCards[1].classList.contains('card_7')) ||
+      (flippedCards[0].classList.contains('card_7') && flippedCards[1].classList.contains('card7'))){
+        flippedCards = [];
+        card7.forEach(card => card.style.pointerEvents = 'none');
+        card_7.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card8') && flippedCards[1].classList.contains('card_8')) ||
+      (flippedCards[0].classList.contains('card_8') && flippedCards[1].classList.contains('card8'))){
+        flippedCards = [];
+        card8.forEach(card => card.style.pointerEvents = 'none');
+        card_8.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card9') && flippedCards[1].classList.contains('card_9')) ||
+      (flippedCards[0].classList.contains('card_9') && flippedCards[1].classList.contains('card9'))){
+        flippedCards = [];
+        card9.forEach(card => card.style.pointerEvents = 'none');
+        card_9.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card10') && flippedCards[1].classList.contains('card_10')) ||
+      (flippedCards[0].classList.contains('card_10') && flippedCards[1].classList.contains('card10'))){
+        flippedCards = [];
+        card10.forEach(card => card.style.pointerEvents = 'none');
+        card_10.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card11') && flippedCards[1].classList.contains('card_11')) ||
+      (flippedCards[0].classList.contains('card_11') && flippedCards[1].classList.contains('card11'))){
+        flippedCards = [];
+        card11.forEach(card => card.style.pointerEvents = 'none');
+        card_11.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      if((flippedCards[0].classList.contains('card12') && flippedCards[1].classList.contains('card_12')) ||
+      (flippedCards[0].classList.contains('card_12') && flippedCards[1].classList.contains('card12'))){
+        flippedCards = [];
+        card12.forEach(card => card.style.pointerEvents = 'none');
+        card_12.forEach(card => card.style.pointerEvents = 'none');
+        if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+          blueScore++;
+          blueScoreBoard.innerText = blueScore;
+        }
+        else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        orangeScore++;
+        orangeScoreBoard.innerText = orangeScore;
+        }
+        matchedpairs++;
+        checkWin();
+        lockBoard = false;
+        return;
+      }
+      else{
+        setTimeout(() => {
+        flippedCards.forEach(card => {card.style.background = "linear-gradient(to left, #3168df, #d37d1b)";
+          card.style.scale = "1"
+          card.innerText = "";
+        });
+        flippedCards = [];
+        lockBoard = false;
+      }, 600);
+      if (getComputedStyle(body).backgroundColor === "rgb(42, 86, 116)") {
+        body.style.backgroundColor = "#916029ff";
+        info.style.color = "#20428dff"
+        blueScoreBoard.style.color = "#20428dff";
+        orangeScoreBoard.style.color = "#ffbe75ff";
+      }
+      else if (getComputedStyle(body).backgroundColor === "rgb(145, 96, 41)") {
+        body.style.backgroundColor = "#2a5674";
+        info.style.color = "#ff9e2f"
+        blueScoreBoard.style.color = "#568cff";
+        orangeScoreBoard.style.color = "#da903b";
+      }
+      }
+    };
+  }
+});
+    </script>
+</body>
+</html>
